@@ -42,41 +42,41 @@ style: |
   }
 ---
 
-# [cite_start]AtomicRAG: Atom-Entity Graphs for Retrieval-Augmented Generation [cite: 455]
+# AtomicRAG: Atom-Entity Graphs for Retrieval-Augmented Generation
 
 **검색 증강 생성(RAG)을 위한 지식 원자-엔티티 그래프 구조 제안**
 
-발표자: [이름 입력]
-[cite_start]소속 원문: National University of Defense Technology, China [cite: 471, 472]
-[cite_start]소스 코드: https://github.com/7HHHHH/AtomicRAG [cite: 467]
+발표자: 허영범
+소속 원문: National University of Defense Technology, China
+소스 코드: https://github.com/7HHHHH/AtomicRAG 
 
 ---
 
 ## 1. 연구 배경 및 기존 RAG의 한계 (1/2)
 
 * **Chunk 기반 Naive RAG의 고질적 한계**
-  * [cite_start]문서를 고정된 길이의 텍스트 블록(Chunk)으로 잘라 독립적인 조각으로 취급함[cite: 475, 476].
-  * [cite_start]청크 내부의 미시적이고 핵심적인 사실들 간의 연결 관계를 무시함[cite: 477].
-  * [cite_start]검색 시 다량의 불필요한 컨텍스트(Context Redundancy)가 유입됨[cite: 477].
-  * [cite_start]여러 문서에 파편화되어 흩어진 증거들을 통합하는 **다중 홉 추론(Multi-hop Reasoning)** 질의에 치명적으로 취약함[cite: 477].
+  * 문서를 고정된 길이의 텍스트 블록(Chunk)으로 잘라 독립적인 조각으로 취급함.
+  * 청크 내부의 미시적이고 핵심적인 사실들 간의 연결 관계를 무시함.
+  * 검색 시 다량의 불필요한 컨텍스트(Context Redundancy)가 유입됨.
+  * 여러 문서에 파편화되어 흩어진 증거들을 통합하는 **다중 홉 추론(Multi-hop Reasoning)** 질의에 치명적으로 취약함.
 
 ---
 
 ## 2. 연구 배경 및 기존 RAG의 한계 (2/2)
 
 * **기존 GraphRAG의 핵심 결함**
-  * [cite_start]**트리플 대체 전략(Triple-replacement):** 주어-동사-목적어($h, r, t$) 형태의 텍스트 라벨 그래프로 코퍼스를 단순화하는 과정에서 정밀한 답변 생성에 필수적인 고유 컨텍스트 정보가 전부 소실됨[cite: 478, 479].
-  * [cite_start]**그래프-청크 링크 전략:** 결국 구조적 지식을 고정된 텍스트 청크 단위에 가두기 때문에 다양한 질의 요구사항에 맞춰 정보를 유연하게 조합하지 못함[cite: 480].
-  * [cite_start]**관계 추출 오류에 대한 민감성:** 오픈 도메인 환경에서 완벽한 텍스트 관계($r$)를 추출하는 것은 불가능에 가까우며, 추출 에러 발생 시 다중 홉 추론 경로 자체가 왜곡되거나 끊겨 오답을 유도함[cite: 460, 481, 482].
+  * **트리플 대체 전략(Triple-replacement):** 주어-동사-목적어($h, r, t$) 형태의 텍스트 라벨 그래프로 코퍼스를 단순화하는 과정에서 정밀한 답변 생성에 필수적인 고유 컨텍스트 정보가 전부 소실됨.
+  * **그래프-청크 링크 전략:** 결국 구조적 지식을 고정된 텍스트 청크 단위에 가두기 때문에 다양한 질의 요구사항에 맞춰 정보를 유연하게 조합하지 못함.
+  * **관계 추출 오류에 대한 민감성:** 오픈 도메인 환경에서 완벽한 텍스트 관계($r$)를 추출하는 것은 불가능에 가까우며, 추출 에러 발생 시 다중 홉 추론 경로 자체가 왜곡되거나 끊겨 오답을 유도함.
 
 ---
 
 ## 3. 핵심 아이디어: 지식 표현과 인덱싱의 디커플링
 
 * **AtomicRAG의 패러다임 전환**
-  * [cite_start]의미론적 콘텐츠 전달과 구조적 도달 가능성(Reachability) 정보를 완전히 분리함[cite: 167].
-  * [cite_start]**Knowledge Atoms (지식 원자):** 의미적 정보는 오직 텍스트 왜곡이 없는 미시적이고 완결된 사실 단위의 '원자'가 전담함[cite: 534, 167].
-  * [cite_start]**Unlabeled Atom-Entity Graph (AEG):** 구조적 연결 정보는 복잡한 텍스트 관계 라벨(Predicate)을 제거하고 오직 단순 스칼라 가중치만 부여한 '무라벨 이종 그래프'가 전담함[cite: 535, 585, 167].
+  * 의미론적 콘텐츠 전달과 구조적 도달 가능성(Reachability) 정보를 완전히 분리함.
+  * **Knowledge Atoms (지식 원자):** 의미적 정보는 오직 텍스트 왜곡이 없는 미시적이고 완결된 사실 단위의 '원자'가 전담함.
+  * **Unlabeled Atom-Entity Graph (AEG):** 구조적 연결 정보는 복잡한 텍스트 관계 라벨(Predicate)을 제거하고 오직 단순 스칼라 가중치만 부여한 '무라벨 이종 그래프'가 전담함.
 
 ---
 
